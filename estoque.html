@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva de Livro</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a class="link-direita-margin" href="/index.html"> Home</a>
+
+        <header class="header">
+            <h1>Estoque Livros</h1>
+        </header>
+
+        <main>
+
+            <!-- <div id="mensagem-sucesso">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                </svg>
+                <h2>Reserva Confirmada!</h2>
+                <p>Você receberá um e-mail com os detalhes da sua reserva. Obrigado por utilizar a Biblioteca Minimalista!</p>
+                <a href="index.html" class="btn" style="margin-top: 1.5rem;">Página Inicial</a>
+            </div> -->
+
+
+            <div class="container-flex-margin">
+                <a class="btn" id="openModalBtn"> Incluir Livros</a>
+            </div>
+
+            <section class="">
+
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Código</th>
+                            <th scope="col">Título</th>
+                            <th scope="col">Autor</th>
+                            <th scope="col">Categoria</th>
+                            <th scope="col">Preço</th>
+                            <th scope="col">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyLivros">
+
+                        
+
+                        <!-- <tr data-prod='${encodeURIComponent(JSON.stringify(pLivro))}' id="tr${pLivro.id}">
+                            <th scope="row">${pLivro.id}</th>
+                            <td>${pLivro.titulo}</td>
+                            <td>${pLivro.autor}</td>
+                            <td>R$ ${pLivro.categoria}</td>
+                            <td>R$ ${pLivro.preco}</td>
+                            <td> <button type="button" class="btn btn-alterar"
+                                    data-id=${pLivro.id}>Alterar</button> <button type="button" class="btn-red btn-excluir"
+                                    data-id=${pLivro.id}>Excluir</button></td>
+                        </tr> -->
+
+
+                    </tbody>
+                </table>
+
+            </section>
+        </main>
+
+        <div id="modalOverlay" class="modal-overlay hidden">
+            <div id="modal" class="modal-content">
+                <div class="modal-header">
+                    <h2>Adicionar Novo Livro</h2>
+                    <span id="closeModalBtn" class="close-btn">&times;</span>
+                </div>
+
+                <form action="http://localhost:3000/livros" id="bookForm" method="POST">
+                    <div class="form-group">
+                        <label for="titulo">Título do Livro:</label>
+                        <input type="text" id="titulo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="autor">Autor:</label>
+                        <input type="text" id="autor" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoria">categoria:</label>
+                        <input type="text" id="categoria" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preco">Preço:</label>
+                        <input type="number" id="preco" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imagem">Capa do Livro:</label>
+                        <input type="file" id="imagem" required>
+                    </div>
+                    <button type="submit" class="btn">Salvar Livro</button>
+                    
+                </form>
+            </div>
+        </div>
+
+        <script src="/js/estoque.js" type="module"></script>
+</body>
+
+</html>
